@@ -1,0 +1,5 @@
+django>=3.0
+mistune>=0.8.4
+django-mdeditor>=0.1.20
+django-simpleui>=2020.3.20
+django-import-export>=2.0.0

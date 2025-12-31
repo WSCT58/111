@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}我的文章 - {{ SITE_NAME }}{% endblock %}
+
+{% block banner %}
+<div class="bg-cover pd-header about-cover">
+    {% include 'banner.html' %}
+</div>
+{% endblock %}
+
+{% block contents %}
+<main class="content">
+    <article id="articles" class="container articles">
+        <div class="row article-row">
+            {% for article in user_articles.object_list %}
+            <div class="article col s12 m6 l4" data-aos="zoom-in">
+                <div class="card">
+                    <a href="{% url 'detail' pk=article.id %}">
+                        <div class="card-image">
+                            <img src="{{ article.cover }}" class="responsive-img" alt="{{ article.title }}">
+                            <span class="card-title">{{ article.title }}</span>
+                        </div>
+                    </a>
+                    <div class="card-content article-content">
+                        <div class="summary block-with-text">
+                            {{ article.desc }}
+                        </div>
+                        <div class="publish-info">
+                            <span class="publish-date">
+                                <i class="far fa-calendar"></i>
+                                {{ article.create_date|date:'Y-m-d' }}
+                            </span>
+                            <span class="publish-author">
+                                <i class="far fa-user"></i>
+                                {{ article.author.username }}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="card-action">
+                        <a href="{% url 'detail' pk=article.id %}" class="waves-effect waves-light btn-small">
+                            <i class="fas fa-eye"></i> 查看
+                        </a>
+                        <a href="{% url 'edit_article' pk=article.id %}" class="waves-effect waves-light btn-small">
+                            <i class="fas fa-edit"></i> 编辑
+                        </a>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        <!-- 分页 -->
+        {% if user_articles.has_previous or user_articles.has_next %}
+        <div class="pagination center-align">
+            <ul class="pagination">
+                {% if user_articles.has_previous %}
+                <li class="waves-effect"><a href="?page={{ user_articles.previous_page_number }}"><i class="material-icons">chevron_left</i></a></li>
+                {% else %}
+                <li class="disabled"><i class="material-icons">chevron_left</i></li>
+                {% endif %}
+
+                {% for page in user_articles.paginator.page_range %}
+                {% if page == user_articles.number %}
+                <li class="active"><a href="#!">{{ page }}</a></li>
+                {% else %}
+                <li class="waves-effect"><a href="?page={{ page }}">{{ page }}</a></li>
+                {% endif %}
+                {% endfor %}
+
+                {% if user_articles.has_next %}
+                <li class="waves-effect"><a href="?page={{ user_articles.next_page_number }}"><i class="material-icons">chevron_right</i></a></li>
+                {% else %}
+                <li class="disabled"><i class="material-icons">chevron_right</i></li>
+                {% endif %}
+            </ul>
+        </div>
+        {% endif %}
+    </article>
+</main>
+{% endblock %}
